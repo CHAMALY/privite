@@ -941,6 +941,7 @@ static inline uint64_t Expiry_SteadyNowMs() {
 }
 
 static void Expiry_Init() {
+    return;
     if (g_expiryInitialized) return;
     g_expiryInitialized = true;
 
@@ -984,6 +985,7 @@ static void Expiry_Init() {
 }
 
 static inline bool Expiry_IsExpired() {
+    return false;
     if (!g_expiryInitialized) {
         Expiry_Init();
     }
