@@ -29,7 +29,7 @@ jobs:
       - name: Collect package
         run: |
           mkdir -p out
-          find "$THEOS/packages" -name '*.deb' -exec cp {} out/ \; 2>/dev/null || true
+          find "$THEOS/packages" ./packages -name '*.deb' -exec cp {} out/ \; 2>/dev/null || true
           cp ./*.deb out/ 2>/dev/null || true
           ls -la out
 
