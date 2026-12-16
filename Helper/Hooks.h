@@ -398,6 +398,7 @@ float Maptll = 5.0f;
 bool ShowAutoMap = false;
 
 bool ShowTeleportMark = false;
+bool ShowTeleportWheel = false;
 
 bool DisableSpeedTimeWithTele = false;
 float MapDelay = 3.0f;
