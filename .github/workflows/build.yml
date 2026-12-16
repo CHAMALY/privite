@@ -1,0 +1,40 @@
+name: Build Tweak
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Accept Xcode license
+        run: sudo xcodebuild -license accept
+
+      - name: Install Theos
+        run: |
+          git clone --recursive https://github.com/theos/theos.git "$HOME/theos"
+          echo "THEOS=$HOME/theos" >> "$GITHUB_ENV"
+
+      - name: Install ldid
+        run: brew install ldid
+
+      - name: Build package
+        run: make clean package
+
+      - name: Collect package
+        run: |
+          mkdir -p out
+          find "$THEOS/packages" -name '*.deb' -exec cp {} out/ \; 2>/dev/null || true
+          cp ./*.deb out/ 2>/dev/null || true
+          ls -la out
+
+      - name: Upload package
+        uses: actions/upload-artifact@v4
+        with:
+          name: RIOSSM-package
+          path: out/*.deb

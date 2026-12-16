@@ -1,0 +1,8 @@
+Package: com.rioss.menu
+Name: Sh4ko
+Depends: mobilesubstrate
+Version: 2.0
+Architecture: iphoneos-arm
+Description: esignteam
+Maintainer: Sh4ko
+Author: 068
