@@ -398,7 +398,6 @@ float Maptll = 5.0f;
 bool ShowAutoMap = false;
 
 bool ShowTeleportMark = false;
-bool ShowTeleportWheel = false;
 
 bool DisableSpeedTimeWithTele = false;
 float MapDelay = 3.0f;
@@ -1135,58 +1134,58 @@ game_sdk_t *game_sdk = new game_sdk_t();
 
 void game_sdk_t::init()
 {
-    this->GetHp = (int (*)(void *))getRealOffset((uintptr_t)(uint64_t)0x4A8478C); // 0x4A8478C
+    this->GetHp = (int (*)(void *))getRealOffset((uintptr_t)uQFFfXok6BdYHK3WFlXXUU83l50DmPv7udsTdAdGHuw3LACyV_O(oxorany("gethp"))); // 0x4A8478C
 
-    this->Curent_Match = (void *(*)())getRealOffset((uintptr_t)(uint64_t)0x4E355B0); // 0x4E355B0
+    this->Curent_Match = (void *(*)())getRealOffset((uintptr_t)uQFFfXok6BdYHK3WFlXXUU83l50DmPv7udsTdAdGHuw3LACyV_O(oxorany("current"))); // 0x4E355B0
     
-    this->GetLocalPlayer = (void *(*)(void *))getRealOffset((uintptr_t)(uint64_t)0x28FC854); // 0x28FC854
+    this->GetLocalPlayer = (void *(*)(void *))getRealOffset((uintptr_t)uQFFfXok6BdYHK3WFlXXUU83l50DmPv7udsTdAdGHuw3LACyV_O(oxorany("getlocal"))); // 0x28FC854
 
-    this->GetHeadPositions = (void *(*)(void *))getRealOffset((uintptr_t)(uint64_t)0x54547E0); // 0x54547E0
+    this->GetHeadPositions = (void *(*)(void *))getRealOffset((uintptr_t)uQFFfXok6BdYHK3WFlXXUU83l50DmPv7udsTdAdGHuw3LACyV_O(oxorany("GetHeadPositions"))); // 0x54547E0
 
-    this->get_position = (Vector3(*)(void *))getRealOffset((uintptr_t)(uint64_t)0x8552BAC); // 0x8552BAC
+    this->get_position = (Vector3(*)(void *))getRealOffset((uintptr_t)uQFFfXok6BdYHK3WFlXXUU83l50DmPv7udsTdAdGHuw3LACyV_O(oxorany("position"))); // 0x8552BAC
 
-    this->Component_GetTransform = (void *(*)(void *))getRealOffset((uintptr_t)(uint64_t)0x854060C); // 0x854060C
+    this->Component_GetTransform = (void *(*)(void *))getRealOffset((uintptr_t)uQFFfXok6BdYHK3WFlXXUU83l50DmPv7udsTdAdGHuw3LACyV_O(oxorany("GetTransform"))); // 0x854060C
 
-    this->get_camera = (void *(*)())getRealOffset((uintptr_t)(uint64_t)0x84E7148); // 0x84E7148
+    this->get_camera = (void *(*)())getRealOffset((uintptr_t)uQFFfXok6BdYHK3WFlXXUU83l50DmPv7udsTdAdGHuw3LACyV_O(oxorany("getcam"))); // 0x84E7148
 
-    this->WorldToViewpoint = (Vector3(*)(void*, Vector3, int))getRealOffset((uintptr_t)(uint64_t)0x84E6AC8); // 0x84E6AC8
+    this->WorldToViewpoint = (Vector3(*)(void*, Vector3, int))getRealOffset((uintptr_t)uQFFfXok6BdYHK3WFlXXUU83l50DmPv7udsTdAdGHuw3LACyV_O(oxorany("WorldToViewpoint"))); // 0x84E6AC8
 
-    this->get_isVisible = (bool (*)(void *))getRealOffset((uintptr_t)(uint64_t)0x4A20AF4); // 0x4A20AF4
+    this->get_isVisible = (bool (*)(void *))getRealOffset((uintptr_t)uQFFfXok6BdYHK3WFlXXUU83l50DmPv7udsTdAdGHuw3LACyV_O(oxorany("isVisible"))); // 0x4A20AF4
 
-    this->get_isLocalTeam = (bool (*)(void *))getRealOffset((uintptr_t)(uint64_t)0x4A38D90); // 0x4A38D90
+    this->get_isLocalTeam = (bool (*)(void *))getRealOffset((uintptr_t)uQFFfXok6BdYHK3WFlXXUU83l50DmPv7udsTdAdGHuw3LACyV_O(oxorany("isLocalTeam"))); // 0x4A38D90
 
-    this->get_IsDieing = (bool (*)(void *))getRealOffset((uintptr_t)(uint64_t)0x4A02EA8); // 0x4A02EA8
+    this->get_IsDieing = (bool (*)(void *))getRealOffset((uintptr_t)uQFFfXok6BdYHK3WFlXXUU83l50DmPv7udsTdAdGHuw3LACyV_O(oxorany("IsDieing"))); // 0x4A02EA8
 
-    this->get_MaxHP = (int (*)(void *))getRealOffset((uintptr_t)(uint64_t)0x5435A3C); // 0x5435A3C
+    this->get_MaxHP = (int (*)(void *))getRealOffset((uintptr_t)uQFFfXok6BdYHK3WFlXXUU83l50DmPv7udsTdAdGHuw3LACyV_O(oxorany("get_MaxHP"))); // 0x5435A3C
 
-    this->GetForward = (Vector3(*)(void *))getRealOffset((uintptr_t)(uint64_t)0x91CAF64); // 0x91CAF64
+    this->GetForward = (Vector3(*)(void *))getRealOffset((uintptr_t)uQFFfXok6BdYHK3WFlXXUU83l50DmPv7udsTdAdGHuw3LACyV_O(oxorany("GetForward"))); // 0x91CAF64
 
-    this->set_aim = (void (*)(void *, Quaternion))getRealOffset((uintptr_t)(uint64_t)0x4A1C91C); // 0x4A1C91C
+    this->set_aim = (void (*)(void *, Quaternion))getRealOffset((uintptr_t)uQFFfXok6BdYHK3WFlXXUU83l50DmPv7udsTdAdGHuw3LACyV_O(oxorany("aim"))); // 0x4A1C91C
 
-    this->get_IsSighting = (bool (*)(void *))getRealOffset((uintptr_t)(uint64_t)0x53B769C); // 0x53B769C
+    this->get_IsSighting = (bool (*)(void *))getRealOffset((uintptr_t)uQFFfXok6BdYHK3WFlXXUU83l50DmPv7udsTdAdGHuw3LACyV_O(oxorany("IsSighting"))); // 0x53B769C
 
-    this->get_IsFiring = (bool (*)(void *))getRealOffset((uintptr_t)(uint64_t)0x53ACC9C); // 0x53ACC9C
+    this->get_IsFiring = (bool (*)(void *))getRealOffset((uintptr_t)uQFFfXok6BdYHK3WFlXXUU83l50DmPv7udsTdAdGHuw3LACyV_O(oxorany("IsFiring"))); // 0x53ACC9C
 
-    this->name = (monoString * (*)(void *player))getRealOffset((uintptr_t)(uint64_t)0x53BE8E0); // 0x53BE8E0
+    this->name = (monoString * (*)(void *player))getRealOffset((uintptr_t)uQFFfXok6BdYHK3WFlXXUU83l50DmPv7udsTdAdGHuw3LACyV_O(oxorany("get_name"))); // 0x53BE8E0
 
-    this->Transform_INTERNAL_SetPosition = (void (*)(void *, Vector3))getRealOffset((uintptr_t)(uint64_t)0x91CA6A8); // 0x91CA6A8
+    this->Transform_INTERNAL_SetPosition = (void (*)(void *, Vector3))getRealOffset((uintptr_t)uQFFfXok6BdYHK3WFlXXUU83l50DmPv7udsTdAdGHuw3LACyV_O(oxorany("SetPosition"))); // 0x91CA6A8
 
     // skeleton
-    this->_GetHeadPositions = (void *(*)(void *))getRealOffset((uintptr_t)(uint64_t)0x54547E0); // 0x54547E0
-    this->_newHipMods = (void *(*)(void *))getRealOffset((uintptr_t)(uint64_t)0x5454990); // 0x5454990
-    this->_GetLeftAnkleTF = (void *(*)(void *))getRealOffset((uintptr_t)(uint64_t)0x5454DE0); // 0x5454DE0
-    this->_GetRightAnkleTF = (void *(*)(void *))getRealOffset((uintptr_t)(uint64_t)0x5454EEC); // 0x5454EEC
-    this->_GetLeftToeTF = (void *(*)(void *))getRealOffset((uintptr_t)(uint64_t)0x5454FF8); // 0x5454FF8
-    this->_GetRightToeTF = (void *(*)(void *))getRealOffset((uintptr_t)(uint64_t)0x5455104); // 0x5455104
-    this->_getLeftHandTF = (void *(*)(void *))getRealOffset((uintptr_t)(uint64_t)0x53C3608); // 0x53C3608
-    this->_getRightHandTF = (void *(*)(void *))getRealOffset((uintptr_t)(uint64_t)0x53C370C); // 0x53C370C
-    this->_getLeftForeArmTF = (void *(*)(void *))getRealOffset((uintptr_t)(uint64_t)0x53C3810); // 0x53C3810
-    this->_getRightForeArmTF = (void *(*)(void *))getRealOffset((uintptr_t)(uint64_t)0x53C3914); // 0x53C3914
+    this->_GetHeadPositions = (void *(*)(void *))getRealOffset((uintptr_t)uQFFfXok6BdYHK3WFlXXUU83l50DmPv7udsTdAdGHuw3LACyV_O(oxorany("GetHeadTF"))); // 0x54547E0
+    this->_newHipMods = (void *(*)(void *))getRealOffset((uintptr_t)uQFFfXok6BdYHK3WFlXXUU83l50DmPv7udsTdAdGHuw3LACyV_O(oxorany("GetHipTF"))); // 0x5454990
+    this->_GetLeftAnkleTF = (void *(*)(void *))getRealOffset((uintptr_t)uQFFfXok6BdYHK3WFlXXUU83l50DmPv7udsTdAdGHuw3LACyV_O(oxorany("GetLeftAnkleTF"))); // 0x5454DE0
+    this->_GetRightAnkleTF = (void *(*)(void *))getRealOffset((uintptr_t)uQFFfXok6BdYHK3WFlXXUU83l50DmPv7udsTdAdGHuw3LACyV_O(oxorany("GetRightAnkleTF"))); // 0x5454EEC
+    this->_GetLeftToeTF = (void *(*)(void *))getRealOffset((uintptr_t)uQFFfXok6BdYHK3WFlXXUU83l50DmPv7udsTdAdGHuw3LACyV_O(oxorany("GetLeftToeTF"))); // 0x5454FF8
+    this->_GetRightToeTF = (void *(*)(void *))getRealOffset((uintptr_t)uQFFfXok6BdYHK3WFlXXUU83l50DmPv7udsTdAdGHuw3LACyV_O(oxorany("GetRightToeTF"))); // 0x5455104
+    this->_getLeftHandTF = (void *(*)(void *))getRealOffset((uintptr_t)uQFFfXok6BdYHK3WFlXXUU83l50DmPv7udsTdAdGHuw3LACyV_O(oxorany("get_LeftHandTF"))); // 0x53C3608
+    this->_getRightHandTF = (void *(*)(void *))getRealOffset((uintptr_t)uQFFfXok6BdYHK3WFlXXUU83l50DmPv7udsTdAdGHuw3LACyV_O(oxorany("get_RightHandTF"))); // 0x53C370C
+    this->_getLeftForeArmTF = (void *(*)(void *))getRealOffset((uintptr_t)uQFFfXok6BdYHK3WFlXXUU83l50DmPv7udsTdAdGHuw3LACyV_O(oxorany("get_LeftForeArmTF"))); // 0x53C3810
+    this->_getRightForeArmTF = (void *(*)(void *))getRealOffset((uintptr_t)uQFFfXok6BdYHK3WFlXXUU83l50DmPv7udsTdAdGHuw3LACyV_O(oxorany("get_RightForeArmTF"))); // 0x53C3914
     // xong
 
-    this->IsInRestrictedArea = (bool (*)(void *))getRealOffset((uintptr_t)(uint64_t)0x5499F2C); // 0x5499F2C
+    this->IsInRestrictedArea = (bool (*)(void *))getRealOffset((uintptr_t)uQFFfXok6BdYHK3WFlXXUU83l50DmPv7udsTdAdGHuw3LACyV_O(oxorany("IsInRestrictedArea"))); // 0x5499F2C
 
-    this->RequestRevive = (void (*)(void *, void *, bool, bool))getRealOffset((uintptr_t)(uint64_t)0x563FA78); // 0x563FA78
+    this->RequestRevive = (void (*)(void *, void *, bool, bool))getRealOffset((uintptr_t)uQFFfXok6BdYHK3WFlXXUU83l50DmPv7udsTdAdGHuw3LACyV_O(oxorany("RequestRevive"))); // 0x563FA78
 
     this->WorldToScreenPoint = (Vector3(*)(void *, Vector3))getRealOffset(OFF_WorldToScreenPoint);
 
@@ -1810,7 +1809,7 @@ void* GetEnemyForFarDistance(float maxDist) {
 
         // تم استبدال 0x563CC18 بالاسم المشفر get_players
         monoList<void **> *players = ((monoList<void **>* (*)(void*))getRealOffset(
-            (uintptr_t)(uint64_t)0x563CC18
+            (uintptr_t)(uint64_t)0x5E8B3DC
         ))(match);
 
         if (!players || !players->getItems()) return NULL;
@@ -1855,7 +1854,7 @@ void* GetClosestEnemyForTelekill(float& outDistance) {
 
         // تم تعويض 0x563CC18 بنفس الـ Key: "get_players"
         monoList<void **> *players = ((monoList<void **>* (*)(void*))getRealOffset(
-            (uintptr_t)(uint64_t)0x563CC18
+            (uintptr_t)(uint64_t)0x5E8B3DC
         ))(match);
 
         if (!players || !players->getItems())
@@ -1903,7 +1902,7 @@ void* GetClosestEnemy() {
 
         // 2. Access Players Dictionary - تم تعويض 0x563CC18 بالاسم المشفر
         monoList<void **> *players = ((monoList<void **>* (*)(void*))getRealOffset(
-            (uintptr_t)(uint64_t)0x563CC18
+            (uintptr_t)(uint64_t)0x5E8B3DC
         ))(match);
 
         if (!players || !players->getItems())
@@ -2047,7 +2046,7 @@ void *GetClosestEnemysilent()
  
         // تم تعويض 0x563CC18 بنفس الـ Key: "get_players"
         monoList<void **> *players = ((monoList<void **>* (*)(void*))getRealOffset(
-            (uintptr_t)(uint64_t)0x563CC18
+            (uintptr_t)(uint64_t)0x5E8B3DC
         ))(get_MatchGame); 
 
         if (!players || !players->getItems()) 
@@ -5328,7 +5327,7 @@ void RunClearAntiu() {
 
     // ✅ monoList + get_players() kima f GetClosestEnemy
     monoList<void **> *players = ((monoList<void **>* (*)(void*))getRealOffset(
-        (uintptr_t)(uint64_t)0x563CC18
+        (uintptr_t)(uint64_t)0x5E8B3DC
     ))(match);
     if (!players || !players->getItems()) return;
 
@@ -6485,7 +6484,7 @@ static std::vector<void*> iOS_GetEntities() {
     void *match = game_sdk->Curent_Match();
     if (!match) return out;
     auto players = ((monoList<void **> * (*)(void *))getRealOffset(
-        (uintptr_t)(uint64_t)0x563CC18
+        (uintptr_t)(uint64_t)0x5E8B3DC
     ))(match);
     if (!players || !players->getItems()) return out;
     int size = players->getSize();
@@ -9043,7 +9042,7 @@ static void RunTeleportWheel() {
 
         // 2. Search in all match players' nearby tires (offset 0xB78)
         monoList<void **> *players = ((monoList<void **>* (*)(void*))getRealOffset(
-            (uintptr_t)(uint64_t)0x563CC18
+            (uintptr_t)(uint64_t)0x5E8B3DC
         ))(match);
         if (players && players->getItems()) {
             int numPlayers = players->getSize();

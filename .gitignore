@@ -4,3 +4,9 @@ joblog*.txt
 pkg.zip
 pkgout/
 runid.txt
+nul
+pkg2.zip
+pkg3.zip
+pkgout2/
+pkgout3/
+debex/

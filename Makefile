@@ -32,13 +32,6 @@ $(TWEAK_NAME)_LDFLAGS += JRMemory.framework/JRMemory
 
 
 
-
-
-
-
-
-
-
 $(TWEAK_NAME)_LDFLAGS += -w -undefined dynamic_lookup
 
 $(TWEAK_NAME)_LDFLAGS += -L$(ZEXIS_PATH) -lzexis
