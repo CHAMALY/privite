@@ -6044,11 +6044,11 @@ static dispatch_once_t onceToken;
 
             // Badge KAPI
             dl->AddRectFilled(ImVec2(p.x + 14, p.y + 10), ImVec2(p.x + 70, p.y + 28), IM_COL32(45, 110, 245, 40), 3.0f);
-            dl->AddText(ImVec2(p.x + 20, p.y + 13), IM_COL32(45, 110, 245, 255), (oxorany("RIOSS")));
+            dl->AddText(ImVec2(p.x + 20, p.y + 13), IM_COL32(45, 110, 245, 255), (oxorany("CHAMALY")));
 
 
           // 1. Jib l-string men l-dashboard (Section: STRINGS)
-const char *sal = oxorany("RIOSS OB55");
+const char *sal = oxorany("RIOS BY CHAMALY OB66");
 
 // 2. F7as l-7ala
 ImU32 titleColor;
