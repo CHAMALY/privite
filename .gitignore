@@ -1,2 +1,6 @@
 .ghtoken
 joblog.txt
+joblog*.txt
+pkg.zip
+pkgout/
+runid.txt

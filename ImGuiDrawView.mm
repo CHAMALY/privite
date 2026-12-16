@@ -35,7 +35,6 @@
 #import "IMGUI/zzz.h"
 #include "oxorany/oxorany_include.h"
 #import "Helper/Mem.h"
-#import "API/APIClient.h"
 #include "font.h"
 #import "Helper/Vector3.h"
 #import "Helper/Vector2.h"
@@ -6045,11 +6044,11 @@ static dispatch_once_t onceToken;
 
             // Badge KAPI
             dl->AddRectFilled(ImVec2(p.x + 14, p.y + 10), ImVec2(p.x + 70, p.y + 28), IM_COL32(45, 110, 245, 40), 3.0f);
-            dl->AddText(ImVec2(p.x + 20, p.y + 13), IM_COL32(45, 110, 245, 255), (oxorany("API KYO")));
+            dl->AddText(ImVec2(p.x + 20, p.y + 13), IM_COL32(45, 110, 245, 255), (oxorany("RIOSS")));
 
 
           // 1. Jib l-string men l-dashboard (Section: STRINGS)
-const char *sal = sOeoK4P9e4qkpYC57d03SeXfLCXbSJ2VP6zqDDBRsq0_S(oxorany("mod_title"));
+const char *sal = oxorany("RIOSS OB55");
 
 // 2. F7as l-7ala
 ImU32 titleColor;
@@ -6074,7 +6073,7 @@ dl->AddCircleFilled
 
 
 // 1. Jib l-string men l-dashboard (Section: STRINGS)
-const char *val = sOeoK4P9e4qkpYC57d03SeXfLCXbSJ2VP6zqDDBRsq0_S(oxorany("myKey"));
+const char *val = oxorany("|| ONLINE");
 
 // 2. F7as l-7ala: ila malqahx (NULL) kaykon OFFLINE b l-7mer, ila lqah kayaffichi ONLINE b l-khder
 ImU32 textColor;
@@ -6181,7 +6180,7 @@ SAVE_CHECKBOX(oxorany("KILL FIRE"), ShowSilentAim, @"show_silent");
 
 
 // 1. Jib l-key men l-dashboard (b l-key: SPEDKEY)
-const char *isOnlineKey = sOeoK4P9e4qkpYC57d03SeXfLCXbSJ2VP6zqDDBRsq0_S(oxorany("SPEDKEY"));
+const char *isOnlineKey = oxorany("1");
 
 if (isOnlineKey != nullptr) 
 {

@@ -31,7 +31,7 @@ $(TWEAK_NAME)_LDFLAGS += JRMemory.framework/JRMemory
 
 
 
-$(TWEAK_NAME)_LDFLAGS    += -L$(THEOS_PROJECT_DIR)/API -lKyojinxSDK
+
 
 
 
