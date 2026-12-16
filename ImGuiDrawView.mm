@@ -2033,7 +2033,7 @@ Hook(0x612F3AC , BLAGCMCGEJG1, old_BLAGCMCGEJG1); // DONE
 
 Hook(0x8E238AC, Hook_get_isGrounded, O_get_isGrounded);//public bool get_isGrounded() { }
 
-Hook(0x69f9e88, hook_get_IsGrounded, orig_get_IsGrounded);//public bool get_IsGrounded() { }
+Hook(0x5B6F2F0, hook_get_IsGrounded, orig_get_IsGrounded);//public bool IsGrounded() { }
 
 //Hook(oxo("0x4A90904"), _OnMiniGameNewPhaseStarted, OnMiniGameNewPhaseStarted);
 

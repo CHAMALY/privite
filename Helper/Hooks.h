@@ -33,7 +33,7 @@ void *Il2CppGetMethodOffset(const char *image, const char *namespaze, const char
 #endif
 
 
-#define OFF_WorldToScreenPoint 0x8CFEA34  // Camera.WorldToViewportPoint(Vector3)
+#define OFF_WorldToScreenPoint 0x8D43DC4  // Camera.WorldToScreenPoint(Vector3)
 
 //extern bool swapweapon = false;
 
@@ -101,26 +101,26 @@ bool CHECKPLAYER= false;
 
 
 // Offsets dyal Aim & Anti-Invisible
-#define OFF_Player_GetAimRotation                       0x5624594
-#define OFF_Player_GetAuxAimRotation                    0x56A55E8
-#define OFF_Player_GetCameraTrackableEntityAimRotation  0x56E4B48
-#define OFFSET_QuatToSyncAimMsg                         0x3715ED4
+#define OFF_Player_GetAimRotation                       0x5B09A1C
+#define OFF_Player_GetAuxAimRotation                    0x5B8EB88
+#define OFF_Player_GetCameraTrackableEntityAimRotation  0x5BD05D4
+#define OFFSET_QuatToSyncAimMsg                         0x3887AC4
 
-#define OFF_Player_PLAMDOMBAON                  0x127C
+#define OFF_Player_PLAMDOMBAON                  0x13EC
 #define PLAYER_PLAMDOMBAON_GBFootBall           3
 #define OFF_Player_IsInGBFootBallTransform      0x5B082F8
-#define OFF_Player_SetVisibleForFootball        0x564D200
-#define OFF_Player_SetModelAndWeaponVisible     0x564DE18
-#define OFF_Player_SetVisible                   0x564A6C4
-#define OFF_Player_FPIBBHGKPOM                  0x564E5F8
+#define OFF_Player_SetVisibleForFootball        0x5B34938
+#define OFF_Player_SetModelAndWeaponVisible     0x5B3554C
+#define OFF_Player_SetVisible                   0x5B31D5C
+#define OFF_Player_FPIBBHGKPOM                  0x5B35D30
 #define PLAYER_ISVISIBLE_CAMERA                 1
 #define PLAYER_ISVISIBLE_ALIVE                  32
 #define PLAYER_ISVISIBLE_TRANSFORM              256
 #define PLAYER_ISVISIBLE_ANIMATION              1024
 #define PLAYER_ISVISIBLE_FLIGHTHIDEMODEL        8388608
 #define PLAYER_ISVISIBLE_STEALTH_BLIND          16777216
-#define OFF_Player_ChangeBackFromGBFootBall     0x56223D8
-#define OFF_PlayerNetwork_SendCancelGBFootBall  0x5A3FDB0
+#define OFF_Player_ChangeBackFromGBFootBall     0x5B07860
+#define OFF_PlayerNetwork_SendCancelGBFootBall  0x5F65604
 
 // ============ ENUMS ============
 enum AimTarget {
@@ -1134,58 +1134,58 @@ game_sdk_t *game_sdk = new game_sdk_t();
 
 void game_sdk_t::init()
 {
-    this->GetHp = (int (*)(void *))getRealOffset((uintptr_t)uQFFfXok6BdYHK3WFlXXUU83l50DmPv7udsTdAdGHuw3LACyV_O(oxorany("gethp"))); // 0x4A8478C
+    this->GetHp = (int (*)(void *))getRealOffset(0x5B93E38); // 0x4A8478C
 
-    this->Curent_Match = (void *(*)())getRealOffset((uintptr_t)uQFFfXok6BdYHK3WFlXXUU83l50DmPv7udsTdAdGHuw3LACyV_O(oxorany("current"))); // 0x4E355B0
+    this->Curent_Match = (void *(*)())getRealOffset(0x5DB7F50); // 0x4E355B0
     
-    this->GetLocalPlayer = (void *(*)(void *))getRealOffset((uintptr_t)uQFFfXok6BdYHK3WFlXXUU83l50DmPv7udsTdAdGHuw3LACyV_O(oxorany("getlocal"))); // 0x28FC854
+    this->GetLocalPlayer = (void *(*)(void *))getRealOffset(0x5DB83E4); // 0x28FC854
 
-    this->GetHeadPositions = (void *(*)(void *))getRealOffset((uintptr_t)uQFFfXok6BdYHK3WFlXXUU83l50DmPv7udsTdAdGHuw3LACyV_O(oxorany("GetHeadPositions"))); // 0x54547E0
+    this->GetHeadPositions = (void *(*)(void *))getRealOffset(0x5BB5D34); // 0x54547E0
 
-    this->get_position = (Vector3(*)(void *))getRealOffset((uintptr_t)uQFFfXok6BdYHK3WFlXXUU83l50DmPv7udsTdAdGHuw3LACyV_O(oxorany("position"))); // 0x8552BAC
+    this->get_position = (Vector3(*)(void *))getRealOffset(0x8DA9F3C); // 0x8552BAC
 
-    this->Component_GetTransform = (void *(*)(void *))getRealOffset((uintptr_t)uQFFfXok6BdYHK3WFlXXUU83l50DmPv7udsTdAdGHuw3LACyV_O(oxorany("GetTransform"))); // 0x854060C
+    this->Component_GetTransform = (void *(*)(void *))getRealOffset(0x8D9AA20); // 0x854060C
 
-    this->get_camera = (void *(*)())getRealOffset((uintptr_t)uQFFfXok6BdYHK3WFlXXUU83l50DmPv7udsTdAdGHuw3LACyV_O(oxorany("getcam"))); // 0x84E7148
+    this->get_camera = (void *(*)())getRealOffset(0x8D444B8); // 0x84E7148
 
-    this->WorldToViewpoint = (Vector3(*)(void*, Vector3, int))getRealOffset((uintptr_t)uQFFfXok6BdYHK3WFlXXUU83l50DmPv7udsTdAdGHuw3LACyV_O(oxorany("WorldToViewpoint"))); // 0x84E6AC8
+    this->WorldToViewpoint = (Vector3(*)(void*, Vector3, int))getRealOffset(0x8D43AC4); // 0x84E6AC8
 
-    this->get_isVisible = (bool (*)(void *))getRealOffset((uintptr_t)uQFFfXok6BdYHK3WFlXXUU83l50DmPv7udsTdAdGHuw3LACyV_O(oxorany("isVisible"))); // 0x4A20AF4
+    this->get_isVisible = (bool (*)(void *))getRealOffset(0x5B21214); // 0x4A20AF4
 
-    this->get_isLocalTeam = (bool (*)(void *))getRealOffset((uintptr_t)uQFFfXok6BdYHK3WFlXXUU83l50DmPv7udsTdAdGHuw3LACyV_O(oxorany("isLocalTeam"))); // 0x4A38D90
+    this->get_isLocalTeam = (bool (*)(void *))getRealOffset(0x5B3D6FC); // 0x4A38D90
 
-    this->get_IsDieing = (bool (*)(void *))getRealOffset((uintptr_t)uQFFfXok6BdYHK3WFlXXUU83l50DmPv7udsTdAdGHuw3LACyV_O(oxorany("IsDieing"))); // 0x4A02EA8
+    this->get_IsDieing = (bool (*)(void *))getRealOffset(0x5B03378); // 0x4A02EA8
 
-    this->get_MaxHP = (int (*)(void *))getRealOffset((uintptr_t)uQFFfXok6BdYHK3WFlXXUU83l50DmPv7udsTdAdGHuw3LACyV_O(oxorany("get_MaxHP"))); // 0x5435A3C
+    this->get_MaxHP = (int (*)(void *))getRealOffset(0x5AF5B4C); // 0x5435A3C
 
-    this->GetForward = (Vector3(*)(void *))getRealOffset((uintptr_t)uQFFfXok6BdYHK3WFlXXUU83l50DmPv7udsTdAdGHuw3LACyV_O(oxorany("GetForward"))); // 0x91CAF64
+    this->GetForward = (Vector3(*)(void *))getRealOffset(0x8DAA85C); // 0x91CAF64
 
-    this->set_aim = (void (*)(void *, Quaternion))getRealOffset((uintptr_t)uQFFfXok6BdYHK3WFlXXUU83l50DmPv7udsTdAdGHuw3LACyV_O(oxorany("aim"))); // 0x4A1C91C
+    this->set_aim = (void (*)(void *, Quaternion))getRealOffset(0x5B1C3E0); // 0x4A1C91C
 
-    this->get_IsSighting = (bool (*)(void *))getRealOffset((uintptr_t)uQFFfXok6BdYHK3WFlXXUU83l50DmPv7udsTdAdGHuw3LACyV_O(oxorany("IsSighting"))); // 0x53B769C
+    this->get_IsSighting = (bool (*)(void *))getRealOffset(0x5B0F4BC); // 0x53B769C
 
-    this->get_IsFiring = (bool (*)(void *))getRealOffset((uintptr_t)uQFFfXok6BdYHK3WFlXXUU83l50DmPv7udsTdAdGHuw3LACyV_O(oxorany("IsFiring"))); // 0x53ACC9C
+    this->get_IsFiring = (bool (*)(void *))getRealOffset(0x5B05490); // 0x53ACC9C
 
-    this->name = (monoString * (*)(void *player))getRealOffset((uintptr_t)uQFFfXok6BdYHK3WFlXXUU83l50DmPv7udsTdAdGHuw3LACyV_O(oxorany("get_name"))); // 0x53BE8E0
+    this->name = (monoString * (*)(void *player))getRealOffset(0x5B15AF4); // 0x53BE8E0
 
-    this->Transform_INTERNAL_SetPosition = (void (*)(void *, Vector3))getRealOffset((uintptr_t)uQFFfXok6BdYHK3WFlXXUU83l50DmPv7udsTdAdGHuw3LACyV_O(oxorany("SetPosition"))); // 0x91CA6A8
+    this->Transform_INTERNAL_SetPosition = (void (*)(void *, Vector3))getRealOffset(0x8DAA078); // 0x91CA6A8
 
     // skeleton
-    this->_GetHeadPositions = (void *(*)(void *))getRealOffset((uintptr_t)uQFFfXok6BdYHK3WFlXXUU83l50DmPv7udsTdAdGHuw3LACyV_O(oxorany("GetHeadTF"))); // 0x54547E0
-    this->_newHipMods = (void *(*)(void *))getRealOffset((uintptr_t)uQFFfXok6BdYHK3WFlXXUU83l50DmPv7udsTdAdGHuw3LACyV_O(oxorany("GetHipTF"))); // 0x5454990
-    this->_GetLeftAnkleTF = (void *(*)(void *))getRealOffset((uintptr_t)uQFFfXok6BdYHK3WFlXXUU83l50DmPv7udsTdAdGHuw3LACyV_O(oxorany("GetLeftAnkleTF"))); // 0x5454DE0
-    this->_GetRightAnkleTF = (void *(*)(void *))getRealOffset((uintptr_t)uQFFfXok6BdYHK3WFlXXUU83l50DmPv7udsTdAdGHuw3LACyV_O(oxorany("GetRightAnkleTF"))); // 0x5454EEC
-    this->_GetLeftToeTF = (void *(*)(void *))getRealOffset((uintptr_t)uQFFfXok6BdYHK3WFlXXUU83l50DmPv7udsTdAdGHuw3LACyV_O(oxorany("GetLeftToeTF"))); // 0x5454FF8
-    this->_GetRightToeTF = (void *(*)(void *))getRealOffset((uintptr_t)uQFFfXok6BdYHK3WFlXXUU83l50DmPv7udsTdAdGHuw3LACyV_O(oxorany("GetRightToeTF"))); // 0x5455104
-    this->_getLeftHandTF = (void *(*)(void *))getRealOffset((uintptr_t)uQFFfXok6BdYHK3WFlXXUU83l50DmPv7udsTdAdGHuw3LACyV_O(oxorany("get_LeftHandTF"))); // 0x53C3608
-    this->_getRightHandTF = (void *(*)(void *))getRealOffset((uintptr_t)uQFFfXok6BdYHK3WFlXXUU83l50DmPv7udsTdAdGHuw3LACyV_O(oxorany("get_RightHandTF"))); // 0x53C370C
-    this->_getLeftForeArmTF = (void *(*)(void *))getRealOffset((uintptr_t)uQFFfXok6BdYHK3WFlXXUU83l50DmPv7udsTdAdGHuw3LACyV_O(oxorany("get_LeftForeArmTF"))); // 0x53C3810
-    this->_getRightForeArmTF = (void *(*)(void *))getRealOffset((uintptr_t)uQFFfXok6BdYHK3WFlXXUU83l50DmPv7udsTdAdGHuw3LACyV_O(oxorany("get_RightForeArmTF"))); // 0x53C3914
+    this->_GetHeadPositions = (void *(*)(void *))getRealOffset(0x5BB5D34); // 0x54547E0
+    this->_newHipMods = (void *(*)(void *))getRealOffset(0x5BB5EE4); // 0x5454990
+    this->_GetLeftAnkleTF = (void *(*)(void *))getRealOffset(0x5BB632C); // 0x5454DE0
+    this->_GetRightAnkleTF = (void *(*)(void *))getRealOffset(0x5BB6438); // 0x5454EEC
+    this->_GetLeftToeTF = (void *(*)(void *))getRealOffset(0x5BB6544); // 0x5454FF8
+    this->_GetRightToeTF = (void *(*)(void *))getRealOffset(0x5BB665C); // 0x5455104
+    this->_getLeftHandTF = (void *(*)(void *))getRealOffset(0x5B1B378); // 0x53C3608
+    this->_getRightHandTF = (void *(*)(void *))getRealOffset(0x5B1B47C); // 0x53C370C
+    this->_getLeftForeArmTF = (void *(*)(void *))getRealOffset(0x5B1B580); // 0x53C3810
+    this->_getRightForeArmTF = (void *(*)(void *))getRealOffset(0x5B1B684); // 0x53C3914
     // xong
 
-    this->IsInRestrictedArea = (bool (*)(void *))getRealOffset((uintptr_t)uQFFfXok6BdYHK3WFlXXUU83l50DmPv7udsTdAdGHuw3LACyV_O(oxorany("IsInRestrictedArea"))); // 0x5499F2C
+    this->IsInRestrictedArea = (bool (*)(void *))getRealOffset(0x5C00EA4); // 0x5499F2C
 
-    this->RequestRevive = (void (*)(void *, void *, bool, bool))getRealOffset((uintptr_t)uQFFfXok6BdYHK3WFlXXUU83l50DmPv7udsTdAdGHuw3LACyV_O(oxorany("RequestRevive"))); // 0x563FA78
+    this->RequestRevive = (void (*)(void *, void *, bool, bool))getRealOffset(0x5E8DD1C); // 0x563FA78
 
     this->WorldToScreenPoint = (Vector3(*)(void *, Vector3))getRealOffset(OFF_WorldToScreenPoint);
 
@@ -3185,9 +3185,9 @@ void _IEOLHKGFMGN(void* _this, bool show) {
 
 
 // ============ PREPARE ZONE DETECTION (TIMER ONLY) ============
-#define OFF_IsCSLikePreparePhase  0x592B678
-#define OFF_SafeZone_IsZoneActive 0x6179A48
-#define OFF_Player_InWarningZone  0x56AC290
+#define OFF_IsCSLikePreparePhase  0x5DC776C
+#define OFF_SafeZone_IsZoneActive 0x673536C
+#define OFF_Player_InWarningZone  0x5B96030
 #define OFF_SafeZone_ShowingRectZone 0xC0
 
 static uint32_t g_prepareZoneTick = 0;
@@ -4559,12 +4559,12 @@ void RunFlyani()
 #include <chrono>
 
 // ✅ RVA dyal Application.set_targetFrameRate (Unity Engine)
-#define OFF_Application_SetTargetFrameRate  0x8CFAC78
+#define OFF_Application_SetTargetFrameRate  0x8D3FFC8
 // ✅ RVA dyal Application.get_targetFrameRate
-#define OFF_Application_GetTargetFrameRate  0x8CFAC38
+#define OFF_Application_GetTargetFrameRate  0x8D3FF88
 
 // ✅ RVA dyal GameSettingData.SetHighFPSSetting
-#define OFF_GameSettingData_SetHighFPSSetting 0x7228C80
+#define OFF_GameSettingData_SetHighFPSSetting 0x160C088
 
 // ✅ EHighFPS enum values
 #define EHighFPS_HighFPS      0
@@ -8210,44 +8210,44 @@ static void RunAimkillTakeLoop() {
 #define OFF_GetWeaponOnHand          0x5af9898
 #define OFF_StartFiring              0x5F82510
 #define OFF_StopFire                 0x5F8313C
-#define OFF_Weapon_KBIFKMJODNA       0x5BF4148
-#define OFF_Weapon_MakeTakeDamageMsg 0x607E1DC
-#define OFF_Weapon_BuildCheck        0x5C262DC
-#define OFF_Weapon_ApplyCheck        0x5C2B3F0
-#define OFF_PlayerID_ToUInt          0x649046C
-#define OFF_PackVec3                 0x3715AC4
+#define OFF_Weapon_KBIFKMJODNA       0x60FDCB4
+#define OFF_Weapon_MakeTakeDamageMsg 0x662CD00
+#define OFF_Weapon_BuildCheck        0x6131F88
+#define OFF_Weapon_ApplyCheck        0x6136FBC
+#define OFF_PlayerID_ToUInt          0x6A36AF0
+#define OFF_PackVec3                 0x38876B4
 #define OFF_SimTimer                 0x5DB63C8
 #define OFF_TimeService_TickCount    0x20
 #define OFF_InvOnHand_TypeInfo       0xBB44DA8
-#define OFF_InvOnHand_ctor           0x277189C
+#define OFF_InvOnHand_ctor           0x2898770
 #define OFF_Weapon_Extra             0x10
 #define OFF_Weapon_Data              0x98
 #define OFF_WeaponData_Id            0x68
 #define OFF_get_HeadCollider         0x5B1A3A8
-#define OFF_GKHECDLGAJA              0x56A7F5C
+#define OFF_GKHECDLGAJA              0x5B91730
 #define OFF_get_gameObject           0x8D9AA70
-#define OFF_Time_realtimeSinceStartup 0x8D667EC
-#define OFF_GameFacade_Send          0x5926D78
-#define OFF_get_isVisible            0x563B10C
-#define OFF_get_isLocalTeam          0x5655F1C
-#define OFF_get_IsDieing             0x561C768
-#define OFF_GetHp                    0x56AA7C8
-#define OFF_CurentMatch              0x591B898
+#define OFF_Time_realtimeSinceStartup 0x8DA5150
+#define OFF_GameFacade_Send          0x5DC3244
+#define OFF_get_isVisible            0x5B21214
+#define OFF_get_isLocalTeam          0x5B3D6FC
+#define OFF_get_IsDieing             0x5B03378
+#define OFF_GetHp                    0x5B93E38
+#define OFF_CurentMatch              0x5DB7F50
 #define OFF_GetLocalPlayer           0x5DB83E4
-#define OFF_Component_GetTransform   0x8D59C2C
-#define OFF_get_camera               0x8CFF0B4
+#define OFF_Component_GetTransform   0x8D9AA20
+#define OFF_get_camera               0x8D444B8
 #define OFF_Transform_GetPosition    0x8DA9FA0
 #define OFF_Physics_Raycast          0x696008C
 #define OFF_il2cpp_object_new        0xA1103B8
 #define OFF_il2cpp_resolve_typeinfo  0xA11121C
 #define OFF_Match_Players            0x148
-#define OFF_Player_PlayerID          0x408
-#define OFF_Player_HitObjectPool     0xE50
-#define OFF_Player_MainCameraTransform_Alt 0x3E8
-#define OFF_Player_GetAimRotation                       0x5624594
-#define OFF_Player_GetAuxAimRotation                    0x56A55E8
-#define OFF_Player_GetCameraTrackableEntityAimRotation  0x56E4B48
-#define OFFSET_QuatToSyncAimMsg                         0x3715ED4
+#define OFF_Player_PlayerID          0x480
+#define OFF_Player_HitObjectPool     0xF18
+#define OFF_Player_MainCameraTransform_Alt 0x460
+#define OFF_Player_GetAimRotation                       0x5B09A1C
+#define OFF_Player_GetAuxAimRotation                    0x5B8EB88
+#define OFF_Player_GetCameraTrackableEntityAimRotation  0x5BD05D4
+#define OFFSET_QuatToSyncAimMsg                         0x3887AC4
 
 // ============ ANTI-AIMKILL OFFSETS (RECEIVE PATH) ============
 #define OFF_HandleRecvPacket              0x6BBC998
