@@ -739,6 +739,7 @@ float SkateboardJumpH = 5.0f;
 
 // 🎡 Teleport Wheel / Closest Tire Trampoline
 bool TeleportWheel = false;
+bool ShowTeleportWheel = false;
 float TeleportWheelHeightOffset = 1.0f;
 
 // F struct Vars
