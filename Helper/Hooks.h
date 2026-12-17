@@ -8598,6 +8598,20 @@ void hook_UGCPremium_RequestUGCPremiumInfoInLobby(void *self) {
 }
 
 // ============================================================
+//  BLOCK FFANTI (anti-cheat) lobby messages — cmd=29 channel
+// ============================================================
+static bool (*orig_ServiceConnectionManager_SendMessageToLobby)(void *self, int cmdType, unsigned int subCmdType, void *message, unsigned char regionID, bool ignoreDisconnetWnd) = nullptr;
+
+bool hook_ServiceConnectionManager_SendMessageToLobby(void *self, int cmdType, unsigned int subCmdType, void *message, unsigned char regionID, bool ignoreDisconnetWnd) {
+    // EProtocol.Proto.FFANTI = 29 — drop every anti-cheat message sent to lobby
+    if (cmdType == 29)
+        return false;
+    return orig_ServiceConnectionManager_SendMessageToLobby
+        ? orig_ServiceConnectionManager_SendMessageToLobby(self, cmdType, subCmdType, message, regionID, ignoreDisconnetWnd)
+        : false;
+}
+
+// ============================================================
 //  INSTALL (ila bghiti t-installi mn hna)
 // ============================================================
 

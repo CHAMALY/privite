@@ -2075,6 +2075,9 @@ Hook(0x5852FBC, hook_EventLogger_SendLobbyPerformanceStats, orig_EventLogger_Sen
 Hook(0x4CF1FC0, hook_UIModelSeasonYear_RequestHeroicCntInLobby, orig_UIModelSeasonYear_RequestHeroicCntInLobby);
 Hook(0x45A8244, hook_UGCPremium_RequestUGCPremiumInfoInLobby, orig_UGCPremium_RequestUGCPremiumInfoInLobby);
 
+// ===== BLOCK FFANTI (anti-cheat) lobby messages — cmd=29 =====
+Hook(0x16275DC, hook_ServiceConnectionManager_SendMessageToLobby, orig_ServiceConnectionManager_SendMessageToLobby);
+
 Hook(OFF_Player_GetAimRotation,
               hook_Player_GetAimRotation,
               orig_Player_GetAimRotation);
