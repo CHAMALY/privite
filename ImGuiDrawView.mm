@@ -2058,6 +2058,15 @@ Hook(0x6A6ED5C, hook_get_IsShowDamageInfo_Stand, orig_get_IsShowDamageInfo_Stand
 // aimkill fire path
 Hook(0x5F12050, hook_MatchGame_CanFire, orig_MatchGame_CanFire); 
 
+// ===== BLOCK SEND TO LOBBY (OB56) =====
+Hook(0x5F0EAA0, hook_MatchGame_SendQuitRequest, orig_MatchGame_SendQuitRequest);
+Hook(0x5F0F088, hook_MatchGame_RequestQuitMatch, orig_MatchGame_RequestQuitMatch);
+Hook(0x5F0F650, hook_MatchGame_OnQuitMatchToLobby, orig_MatchGame_OnQuitMatchToLobby);
+Hook(0x5F0ECC4, hook_MatchGame_SendQuitFakeBotRequest, orig_MatchGame_SendQuitFakeBotRequest);
+Hook(0x5F0EDFC, hook_MatchGame_RoomSpectatorRequestQuitMatch, orig_MatchGame_RoomSpectatorRequestQuitMatch);
+Hook(0x5F0F004, hook_MatchGame_FriendObserverRequestQuitMatch, orig_MatchGame_FriendObserverRequestQuitMatch);
+Hook(0x573CB9C, hook_UINavigationUtil_ReturnToLobby, orig_UINavigationUtil_ReturnToLobby);
+
 Hook(OFF_Player_GetAimRotation,
               hook_Player_GetAimRotation,
               orig_Player_GetAimRotation);
@@ -6715,12 +6724,6 @@ ImGui::Spacing();
         });
 
         ImGui::TextColored(ImVec4(0, 1, 0, 1), "ON");
-    }
-
-    ImGui::Spacing();
-
-    if (ImGui::Button(oxorany("SEND TO LOBBY"))) {
-        SendToLobby();
     }
   
     ImGui::Spacing();

@@ -1113,7 +1113,6 @@ public:
     monoString *(*name)(void *player);
     bool (*IsInRestrictedArea)(void *player);
     void (*RequestRevive)(void *match, void *targetPlayer, bool useDiamond, bool reviveWholeTeam);
-    void (*SendQuitRequest)(void *match, int reason);
     void (*Transform_INTERNAL_SetPosition)(void *transform, Vector3 pos);
     void *(*_GetHeadPositions)(void *);
     void *(*_newHipMods)(void *);
@@ -1189,20 +1188,8 @@ void game_sdk_t::init()
 
     this->RequestRevive = (void (*)(void *, void *, bool, bool))getRealOffset(0x5E8DD1C); // 0x563FA78
 
-    this->SendQuitRequest = (void (*)(void *, int))getRealOffset(0x5F0EAA0); // MatchGame.SendQuitRequest OB56
-
     this->WorldToScreenPoint = (Vector3(*)(void *, Vector3))getRealOffset(OFF_WorldToScreenPoint);
 
-}
-
-void SendToLobby()
-{
-    if (!game_sdk || !game_sdk->SendQuitRequest || !game_sdk->Curent_Match)
-        return;
-    void *match = game_sdk->Curent_Match();
-    if (!match)
-        return;
-    game_sdk->SendQuitRequest(match, 0);
 }
 
 
@@ -8533,6 +8520,46 @@ bool hook_MatchGame_CanTakeDamage(void* self, void* attacker, void* victim, void
             ? orig_MatchGame_CanTakeDamage(self, attacker, victim, weaponData)
             : false;
     }
+}
+
+// ============================================================
+//  BLOCK SEND TO LOBBY (OB56) — anti-kick: blocks every call
+//  that would send the local player back to lobby
+// ============================================================
+static void (*orig_MatchGame_SendQuitRequest)(void *self, int reason) = nullptr;
+static void (*orig_MatchGame_RequestQuitMatch)(void *self, int reason) = nullptr;
+static void (*orig_MatchGame_OnQuitMatchToLobby)(void *self) = nullptr;
+static void (*orig_MatchGame_SendQuitFakeBotRequest)(void *self) = nullptr;
+static void (*orig_MatchGame_RoomSpectatorRequestQuitMatch)(void *self) = nullptr;
+static void (*orig_MatchGame_FriendObserverRequestQuitMatch)(void *self) = nullptr;
+static void (*orig_UINavigationUtil_ReturnToLobby)() = nullptr;
+
+void hook_MatchGame_SendQuitRequest(void *self, int reason) {
+    // blocked — never calls orig
+}
+
+void hook_MatchGame_RequestQuitMatch(void *self, int reason) {
+    // blocked — never calls orig
+}
+
+void hook_MatchGame_OnQuitMatchToLobby(void *self) {
+    // blocked — never calls orig
+}
+
+void hook_MatchGame_SendQuitFakeBotRequest(void *self) {
+    // blocked — never calls orig
+}
+
+void hook_MatchGame_RoomSpectatorRequestQuitMatch(void *self) {
+    // blocked — never calls orig
+}
+
+void hook_MatchGame_FriendObserverRequestQuitMatch(void *self) {
+    // blocked — never calls orig
+}
+
+void hook_UINavigationUtil_ReturnToLobby() {
+    // blocked — never calls orig
 }
 
 // ============================================================
