@@ -2091,6 +2091,9 @@ Hook(0x1627CEC, hook_ServiceConnectionHandler_Send, orig_ServiceConnectionHandle
 Hook(0x21F970C, hook_DAPAGLLINEL_FILJLLNLBLD, orig_DAPAGLLINEL_FILJLLNLBLD);
 Hook(0x210E0C4, hook_CLFIIKMGKHI_HFNKPKPCCHL, orig_CLFIIKMGKHI_HFNKPKPCCHL);
 
+// ===== BLOCK FFANTI on chat channel =====
+Hook(0x1629A60, hook_ServiceConnectionManager_SendMessageToChatChannel, orig_ServiceConnectionManager_SendMessageToChatChannel);
+
 Hook(OFF_Player_GetAimRotation,
               hook_Player_GetAimRotation,
               orig_Player_GetAimRotation);

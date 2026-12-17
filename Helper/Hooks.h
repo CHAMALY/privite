@@ -8671,6 +8671,19 @@ void hook_CLFIIKMGKHI_HFNKPKPCCHL(int type, void *a, void *b) {
     // intentionally dropped
 }
 
+// BLOCK FFANTI ON CHAT CHANNEL — ServiceConnectionManager.SendMessageToChatChannel
+// is the second send path (chat channel). Same EProtocol.Proto cmdType; any
+// anti-cheat message routed here bypasses the lobby-channel hook.
+static bool (*orig_ServiceConnectionManager_SendMessageToChatChannel)(void *self, int cmdType, unsigned int subCmdType, void *message, unsigned char regionID) = nullptr;
+
+bool hook_ServiceConnectionManager_SendMessageToChatChannel(void *self, int cmdType, unsigned int subCmdType, void *message, unsigned char regionID) {
+    if (cmdType == 29)
+        return false;  // EProtocol.Proto.FFANTI — silently drop
+    return orig_ServiceConnectionManager_SendMessageToChatChannel
+        ? orig_ServiceConnectionManager_SendMessageToChatChannel(self, cmdType, subCmdType, message, regionID)
+        : false;
+}
+
 // ============================================================
 //  INSTALL (ila bghiti t-installi mn hna)
 // ============================================================
