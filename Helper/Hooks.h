@@ -8605,7 +8605,7 @@ static bool (*orig_ServiceConnectionManager_SendMessageToLobby)(void *self, int 
 bool hook_ServiceConnectionManager_SendMessageToLobby(void *self, int cmdType, unsigned int subCmdType, void *message, unsigned char regionID, bool ignoreDisconnetWnd) {
     // EProtocol.Proto.FFANTI = 29 — drop every anti-cheat message sent to lobby
     if (cmdType == 29)
-        return false;
+        return true;  // pretend success so caller doesn't retry/error
     return orig_ServiceConnectionManager_SendMessageToLobby
         ? orig_ServiceConnectionManager_SendMessageToLobby(self, cmdType, subCmdType, message, regionID, ignoreDisconnetWnd)
         : false;
@@ -8678,7 +8678,7 @@ static bool (*orig_ServiceConnectionManager_SendMessageToChatChannel)(void *self
 
 bool hook_ServiceConnectionManager_SendMessageToChatChannel(void *self, int cmdType, unsigned int subCmdType, void *message, unsigned char regionID) {
     if (cmdType == 29)
-        return false;  // EProtocol.Proto.FFANTI — silently drop
+        return true;  // EProtocol.Proto.FFANTI — pretend success
     return orig_ServiceConnectionManager_SendMessageToChatChannel
         ? orig_ServiceConnectionManager_SendMessageToChatChannel(self, cmdType, subCmdType, message, regionID)
         : false;
