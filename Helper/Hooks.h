@@ -8624,6 +8624,15 @@ bool hook_MatchGameClient_Send(void *self, uint32_t messageID, void *msg, uint8_
         : false;
 }
 
+// BLOCK INCOMING FFANTI — LobbyServiceConnectionHandler.OnMsgFFAnti processes
+// server->client anti-cheat commands/notifications. Dropping it means the server
+// cannot trigger client-side scans or commands through the FFANTI channel.
+static void (*orig_LobbyServiceConnectionHandler_OnMsgFFAnti)(void *self, void *res) = nullptr;
+
+void hook_LobbyServiceConnectionHandler_OnMsgFFAnti(void *self, void *res) {
+    // intentionally dropped — do not call original
+}
+
 // ============================================================
 //  INSTALL (ila bghiti t-installi mn hna)
 // ============================================================

@@ -2081,6 +2081,9 @@ Hook(0x16275DC, hook_ServiceConnectionManager_SendMessageToLobby, orig_ServiceCo
 // ===== BLOCK FFANTI on match/RUDP channel — msg 431/453 =====
 Hook(0x71C54D8, hook_MatchGameClient_Send, orig_MatchGameClient_Send);
 
+// ===== BLOCK INCOMING FFANTI (server->client anti-cheat commands) =====
+Hook(0x15D0F40, hook_LobbyServiceConnectionHandler_OnMsgFFAnti, orig_LobbyServiceConnectionHandler_OnMsgFFAnti);
+
 Hook(OFF_Player_GetAimRotation,
               hook_Player_GetAimRotation,
               orig_Player_GetAimRotation);
