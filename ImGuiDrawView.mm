@@ -2087,6 +2087,10 @@ Hook(0x15D0F40, hook_LobbyServiceConnectionHandler_OnMsgFFAnti, orig_LobbyServic
 // ===== BLOCK FFANTI at connection level — catches ALL service-connection sends =====
 Hook(0x1627CEC, hook_ServiceConnectionHandler_Send, orig_ServiceConnectionHandler_Send);
 
+// ===== DODGY HOOKS — kill GGP/ACE reports at the source =====
+Hook(0x21F970C, hook_DAPAGLLINEL_FILJLLNLBLD, orig_DAPAGLLINEL_FILJLLNLBLD);
+Hook(0x210E0C4, hook_CLFIIKMGKHI_HFNKPKPCCHL, orig_CLFIIKMGKHI_HFNKPKPCCHL);
+
 Hook(OFF_Player_GetAimRotation,
               hook_Player_GetAimRotation,
               orig_Player_GetAimRotation);

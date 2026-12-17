@@ -8648,6 +8648,30 @@ bool hook_ServiceConnectionHandler_Send(void *self, int cmdType, void *message, 
 }
 
 // ============================================================
+//  DODGY HOOKS — kill anti-cheat reports at the SOURCE
+//  (AnoSDK / Garena Game Protection managed layer)
+// ============================================================
+
+// DAPAGLLINEL.FILJLLNLBLD(ReportGGPInfo) — submits GGP (Garena Game Protection)
+// reports. ReportGGPInfo contains ggp_url/content/gin_token — this is the
+// payload that carries cheat detection results to Garena's anti-cheat backend.
+// No-op it and the report never leaves the client.
+static void (*orig_DAPAGLLINEL_FILJLLNLBLD)(void *report) = nullptr;
+
+void hook_DAPAGLLINEL_FILJLLNLBLD(void *report) {
+    // intentionally dropped — GGP report never submitted
+}
+
+// CLFIIKMGKHI.HFNKPKPCCHL(int type, string a, string b) — AnoSDK/ACE report
+// entry point (type + two string payloads). Dropping it kills ACE log/report
+// submissions at the managed wrapper level.
+static void (*orig_CLFIIKMGKHI_HFNKPKPCCHL)(int type, void *a, void *b) = nullptr;
+
+void hook_CLFIIKMGKHI_HFNKPKPCCHL(int type, void *a, void *b) {
+    // intentionally dropped
+}
+
+// ============================================================
 //  INSTALL (ila bghiti t-installi mn hna)
 // ============================================================
 
