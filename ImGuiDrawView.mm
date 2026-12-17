@@ -2028,7 +2028,6 @@ ShowSilentAim = [d boolForKey:@"show_silent"];
     self.mtkView.clipsToBounds = YES;
 
 Sniffer_Init();
-NSURLSniffer_Install();
 
 Hook(0x612F3AC , BLAGCMCGEJG1, old_BLAGCMCGEJG1); // DONE
 

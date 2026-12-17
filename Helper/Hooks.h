@@ -8426,7 +8426,6 @@ static void SendUdpSyncAimRotation(Vector3 fromPos, Vector3 targetPos) {
 
 // ✅ HOOK 1: DispatchMsg (INCOMING) — l-mohim
 void hook_DispatchMsg(void* self, uint16_t cmd, void* reader, bool isDynamicSize) {
-    Sniffer_Push("RECV  cmd=%u", cmd);
     if (!AntiVars.AntiAimKill) {
         if (orig_DispatchMsg) orig_DispatchMsg(self, cmd, reader, isDynamicSize);
         return;
@@ -8622,7 +8621,6 @@ bool hook_ServiceConnectionManager_SendMessageToLobby(void *self, int cmdType, u
 static bool (*orig_MatchGameClient_Send)(void *self, uint32_t messageID, void *msg, uint8_t sendOption, bool cacheMsgAnyWay) = nullptr;
 
 bool hook_MatchGameClient_Send(void *self, uint32_t messageID, void *msg, uint8_t sendOption, bool cacheMsgAnyWay) {
-    Sniffer_Push("RUDP  msg=%u", messageID);
     if (messageID == 431 || messageID == 453) {
         Sniffer_Push("  BLOCK FFANTIINFO msg=%u", messageID);
         return true;  // silently drop anti-cheat hack-info reports
