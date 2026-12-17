@@ -49,6 +49,7 @@ ImFont* pixel_big = {};
 ImFont* pixel_smol = {};
 #include "Helper/Obfuscate.h"
 #import "Helper/Hooks.h"
+#include "Helper/NSURLSniffer.h"
 #include <OpenGLES/ES2/gl.h>
 #include <OpenGLES/ES2/glext.h>
 #include <unistd.h>
@@ -2027,6 +2028,7 @@ ShowSilentAim = [d boolForKey:@"show_silent"];
     self.mtkView.clipsToBounds = YES;
 
 Sniffer_Init();
+NSURLSniffer_Install();
 
 Hook(0x612F3AC , BLAGCMCGEJG1, old_BLAGCMCGEJG1); // DONE
 
