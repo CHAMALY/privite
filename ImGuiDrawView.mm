@@ -2084,6 +2084,9 @@ Hook(0x71C54D8, hook_MatchGameClient_Send, orig_MatchGameClient_Send);
 // ===== BLOCK INCOMING FFANTI (server->client anti-cheat commands) =====
 Hook(0x15D0F40, hook_LobbyServiceConnectionHandler_OnMsgFFAnti, orig_LobbyServiceConnectionHandler_OnMsgFFAnti);
 
+// ===== BLOCK FFANTI at connection level — catches ALL service-connection sends =====
+Hook(0x1627CEC, hook_ServiceConnectionHandler_Send, orig_ServiceConnectionHandler_Send);
+
 Hook(OFF_Player_GetAimRotation,
               hook_Player_GetAimRotation,
               orig_Player_GetAimRotation);

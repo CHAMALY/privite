@@ -8633,6 +8633,20 @@ void hook_LobbyServiceConnectionHandler_OnMsgFFAnti(void *self, void *res) {
     // intentionally dropped — do not call original
 }
 
+// BLOCK FFANTI AT CONNECTION LEVEL — ServiceConnectionHandler.Send is the
+// per-connection choke point used by every service handler (lobby, chat, etc).
+// Any code path that bypasses ServiceConnectionManager.SendMessageToLobby still
+// funnels through here, so filtering cmdType==29 catches ALL FFANTI sends.
+static bool (*orig_ServiceConnectionHandler_Send)(void *self, int cmdType, void *message, uint8_t regionID, void *backendLogData) = nullptr;
+
+bool hook_ServiceConnectionHandler_Send(void *self, int cmdType, void *message, uint8_t regionID, void *backendLogData) {
+    if (cmdType == 29)
+        return true;  // EProtocol.Proto.FFANTI — silently drop
+    return orig_ServiceConnectionHandler_Send
+        ? orig_ServiceConnectionHandler_Send(self, cmdType, message, regionID, backendLogData)
+        : false;
+}
+
 // ============================================================
 //  INSTALL (ila bghiti t-installi mn hna)
 // ============================================================
