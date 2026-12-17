@@ -1113,6 +1113,7 @@ public:
     monoString *(*name)(void *player);
     bool (*IsInRestrictedArea)(void *player);
     void (*RequestRevive)(void *match, void *targetPlayer, bool useDiamond, bool reviveWholeTeam);
+    void (*SendQuitRequest)(void *match, int reason);
     void (*Transform_INTERNAL_SetPosition)(void *transform, Vector3 pos);
     void *(*_GetHeadPositions)(void *);
     void *(*_newHipMods)(void *);
@@ -1188,8 +1189,20 @@ void game_sdk_t::init()
 
     this->RequestRevive = (void (*)(void *, void *, bool, bool))getRealOffset(0x5E8DD1C); // 0x563FA78
 
+    this->SendQuitRequest = (void (*)(void *, int))getRealOffset(0x5F0EAA0); // MatchGame.SendQuitRequest OB56
+
     this->WorldToScreenPoint = (Vector3(*)(void *, Vector3))getRealOffset(OFF_WorldToScreenPoint);
 
+}
+
+void SendToLobby()
+{
+    if (!game_sdk || !game_sdk->SendQuitRequest || !game_sdk->Curent_Match)
+        return;
+    void *match = game_sdk->Curent_Match();
+    if (!match)
+        return;
+    game_sdk->SendQuitRequest(match, 0);
 }
 
 

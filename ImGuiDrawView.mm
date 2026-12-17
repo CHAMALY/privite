@@ -6716,6 +6716,12 @@ ImGui::Spacing();
 
         ImGui::TextColored(ImVec4(0, 1, 0, 1), "ON");
     }
+
+    ImGui::Spacing();
+
+    if (ImGui::Button(oxorany("SEND TO LOBBY"))) {
+        SendToLobby();
+    }
   
     ImGui::Spacing();
 
