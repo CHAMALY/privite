@@ -8611,6 +8611,19 @@ bool hook_ServiceConnectionManager_SendMessageToLobby(void *self, int cmdType, u
         : false;
 }
 
+// BLOCK FFANTI ON MATCH CHANNEL — MatchGameClient.Send is the choke point for all
+// RUDP messages. Anti-cheat reports use RUDP_SEND_FFANTIHACKINFO = 431 and
+// RUDP_SEND_FFANTIHACKINFOEXT = 453 on this channel.
+static bool (*orig_MatchGameClient_Send)(void *self, uint32_t messageID, void *msg, uint8_t sendOption, bool cacheMsgAnyWay) = nullptr;
+
+bool hook_MatchGameClient_Send(void *self, uint32_t messageID, void *msg, uint8_t sendOption, bool cacheMsgAnyWay) {
+    if (messageID == 431 || messageID == 453)
+        return true;  // silently drop anti-cheat hack-info reports
+    return orig_MatchGameClient_Send
+        ? orig_MatchGameClient_Send(self, messageID, msg, sendOption, cacheMsgAnyWay)
+        : false;
+}
+
 // ============================================================
 //  INSTALL (ila bghiti t-installi mn hna)
 // ============================================================

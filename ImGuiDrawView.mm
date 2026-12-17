@@ -2078,6 +2078,9 @@ Hook(0x45A8244, hook_UGCPremium_RequestUGCPremiumInfoInLobby, orig_UGCPremium_Re
 // ===== BLOCK FFANTI (anti-cheat) lobby messages — cmd=29 =====
 Hook(0x16275DC, hook_ServiceConnectionManager_SendMessageToLobby, orig_ServiceConnectionManager_SendMessageToLobby);
 
+// ===== BLOCK FFANTI on match/RUDP channel — msg 431/453 =====
+Hook(0x71C54D8, hook_MatchGameClient_Send, orig_MatchGameClient_Send);
+
 Hook(OFF_Player_GetAimRotation,
               hook_Player_GetAimRotation,
               orig_Player_GetAimRotation);
