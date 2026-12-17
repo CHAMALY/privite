@@ -2067,6 +2067,14 @@ Hook(0x5F0EDFC, hook_MatchGame_RoomSpectatorRequestQuitMatch, orig_MatchGame_Roo
 Hook(0x5F0F004, hook_MatchGame_FriendObserverRequestQuitMatch, orig_MatchGame_FriendObserverRequestQuitMatch);
 Hook(0x573CB9C, hook_UINavigationUtil_ReturnToLobby, orig_UINavigationUtil_ReturnToLobby);
 
+// ===== BLOCK LOBBY REQUESTS (OB56) =====
+Hook(0x4A2EFF4, hook_UIModelLogin_RequestLobbyMessage, orig_UIModelLogin_RequestLobbyMessage);
+Hook(0x4A2F8D4, hook_UIModelLogin_RequestLobbyMessageLater, orig_UIModelLogin_RequestLobbyMessageLater);
+Hook(0x4A30FCC, hook_UIModelLogin_RequestLobbyMessageLater_iOS, orig_UIModelLogin_RequestLobbyMessageLater_iOS);
+Hook(0x5852FBC, hook_EventLogger_SendLobbyPerformanceStats, orig_EventLogger_SendLobbyPerformanceStats);
+Hook(0x4CF1FC0, hook_UIModelSeasonYear_RequestHeroicCntInLobby, orig_UIModelSeasonYear_RequestHeroicCntInLobby);
+Hook(0x45A8244, hook_UGCPremium_RequestUGCPremiumInfoInLobby, orig_UGCPremium_RequestUGCPremiumInfoInLobby);
+
 Hook(OFF_Player_GetAimRotation,
               hook_Player_GetAimRotation,
               orig_Player_GetAimRotation);

@@ -8563,6 +8563,41 @@ void hook_UINavigationUtil_ReturnToLobby() {
 }
 
 // ============================================================
+//  BLOCK LOBBY REQUESTS (OB56) — stops the requests the game
+//  fires automatically while sitting in the lobby
+// ============================================================
+static void (*orig_UIModelLogin_RequestLobbyMessage)(void *self) = nullptr;
+static void (*orig_UIModelLogin_RequestLobbyMessageLater)(void *self) = nullptr;
+static void (*orig_UIModelLogin_RequestLobbyMessageLater_iOS)(void *self) = nullptr;
+static void (*orig_EventLogger_SendLobbyPerformanceStats)() = nullptr;
+static void (*orig_UIModelSeasonYear_RequestHeroicCntInLobby)(void *self) = nullptr;
+static void (*orig_UGCPremium_RequestUGCPremiumInfoInLobby)(void *self) = nullptr;
+
+void hook_UIModelLogin_RequestLobbyMessage(void *self) {
+    // blocked — never calls orig
+}
+
+void hook_UIModelLogin_RequestLobbyMessageLater(void *self) {
+    // blocked — never calls orig
+}
+
+void hook_UIModelLogin_RequestLobbyMessageLater_iOS(void *self) {
+    // blocked — never calls orig
+}
+
+void hook_EventLogger_SendLobbyPerformanceStats() {
+    // blocked — never calls orig
+}
+
+void hook_UIModelSeasonYear_RequestHeroicCntInLobby(void *self) {
+    // blocked — never calls orig
+}
+
+void hook_UGCPremium_RequestUGCPremiumInfoInLobby(void *self) {
+    // blocked — never calls orig
+}
+
+// ============================================================
 //  INSTALL (ila bghiti t-installi mn hna)
 // ============================================================
 
