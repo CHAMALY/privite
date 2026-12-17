@@ -8685,6 +8685,31 @@ bool hook_ServiceConnectionManager_SendMessageToChatChannel(void *self, int cmdT
 }
 
 // ============================================================
+//  DODGY HOOKS 2 — choke the AnoSDK/ACE native data path
+//  These managed wrappers take byte[] payloads and hand them to the
+//  native anti-cheat library (the P/Invoke externs below them). Blocking
+//  here means the SDK can scan all it wants — the data never uploads.
+// ============================================================
+
+// DAPAGLLINEL.OLGMEEBBEHA(long handle, byte[] a, byte[] b) -> int
+static int (*orig_DAPAGLLINEL_OLGMEEBBEHA)(int64_t handle, void *a, void *b) = nullptr;
+int hook_DAPAGLLINEL_OLGMEEBBEHA(int64_t handle, void *a, void *b) {
+    return 0;  // pretend success, data never reaches native SDK
+}
+
+// DAPAGLLINEL.BDOEDAEPPDD(long handle, byte[] a, byte[] b, byte[] c) -> int
+static int (*orig_DAPAGLLINEL_BDOEDAEPPDD)(int64_t handle, void *a, void *b, void *c) = nullptr;
+int hook_DAPAGLLINEL_BDOEDAEPPDD(int64_t handle, void *a, void *b, void *c) {
+    return 0;
+}
+
+// DAPAGLLINEL.KDADKFNCPCD(byte[] data) -> int
+static int (*orig_DAPAGLLINEL_KDADKFNCPCD)(void *data) = nullptr;
+int hook_DAPAGLLINEL_KDADKFNCPCD(void *data) {
+    return 0;
+}
+
+// ============================================================
 //  INSTALL (ila bghiti t-installi mn hna)
 // ============================================================
 

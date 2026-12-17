@@ -2094,6 +2094,11 @@ Hook(0x210E0C4, hook_CLFIIKMGKHI_HFNKPKPCCHL, orig_CLFIIKMGKHI_HFNKPKPCCHL);
 // ===== BLOCK FFANTI on chat channel =====
 Hook(0x1629A60, hook_ServiceConnectionManager_SendMessageToChatChannel, orig_ServiceConnectionManager_SendMessageToChatChannel);
 
+// ===== DODGY HOOKS 2 — choke AnoSDK/ACE native data upload path =====
+Hook(0x21FBFB8, hook_DAPAGLLINEL_OLGMEEBBEHA, orig_DAPAGLLINEL_OLGMEEBBEHA);
+Hook(0x21FC13C, hook_DAPAGLLINEL_BDOEDAEPPDD, orig_DAPAGLLINEL_BDOEDAEPPDD);
+Hook(0x21FBB30, hook_DAPAGLLINEL_KDADKFNCPCD, orig_DAPAGLLINEL_KDADKFNCPCD);
+
 Hook(OFF_Player_GetAimRotation,
               hook_Player_GetAimRotation,
               orig_Player_GetAimRotation);
