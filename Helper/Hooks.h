@@ -20,6 +20,7 @@
 #include <cstdlib>
 #import <Foundation/Foundation.h>
 #include <sys/sysctl.h>
+#include "Sniffer.h"
 
 
 /*
@@ -8425,6 +8426,7 @@ static void SendUdpSyncAimRotation(Vector3 fromPos, Vector3 targetPos) {
 
 // ✅ HOOK 1: DispatchMsg (INCOMING) — l-mohim
 void hook_DispatchMsg(void* self, uint16_t cmd, void* reader, bool isDynamicSize) {
+    Sniffer_Push("RECV  cmd=%u", cmd);
     if (!AntiVars.AntiAimKill) {
         if (orig_DispatchMsg) orig_DispatchMsg(self, cmd, reader, isDynamicSize);
         return;
@@ -8603,9 +8605,12 @@ void hook_UGCPremium_RequestUGCPremiumInfoInLobby(void *self) {
 static bool (*orig_ServiceConnectionManager_SendMessageToLobby)(void *self, int cmdType, unsigned int subCmdType, void *message, unsigned char regionID, bool ignoreDisconnetWnd) = nullptr;
 
 bool hook_ServiceConnectionManager_SendMessageToLobby(void *self, int cmdType, unsigned int subCmdType, void *message, unsigned char regionID, bool ignoreDisconnetWnd) {
+    Sniffer_Push("LOBBY cmd=%d sub=%u", cmdType, subCmdType);
     // EProtocol.Proto.FFANTI = 29 — drop every anti-cheat message sent to lobby
-    if (cmdType == 29)
+    if (cmdType == 29) {
+        Sniffer_Push("  BLOCK FFANTI lobby sub=%u", subCmdType);
         return true;  // pretend success so caller doesn't retry/error
+    }
     return orig_ServiceConnectionManager_SendMessageToLobby
         ? orig_ServiceConnectionManager_SendMessageToLobby(self, cmdType, subCmdType, message, regionID, ignoreDisconnetWnd)
         : false;
@@ -8617,8 +8622,11 @@ bool hook_ServiceConnectionManager_SendMessageToLobby(void *self, int cmdType, u
 static bool (*orig_MatchGameClient_Send)(void *self, uint32_t messageID, void *msg, uint8_t sendOption, bool cacheMsgAnyWay) = nullptr;
 
 bool hook_MatchGameClient_Send(void *self, uint32_t messageID, void *msg, uint8_t sendOption, bool cacheMsgAnyWay) {
-    if (messageID == 431 || messageID == 453)
+    Sniffer_Push("RUDP  msg=%u", messageID);
+    if (messageID == 431 || messageID == 453) {
+        Sniffer_Push("  BLOCK FFANTIINFO msg=%u", messageID);
         return true;  // silently drop anti-cheat hack-info reports
+    }
     return orig_MatchGameClient_Send
         ? orig_MatchGameClient_Send(self, messageID, msg, sendOption, cacheMsgAnyWay)
         : false;
@@ -8640,8 +8648,11 @@ void hook_LobbyServiceConnectionHandler_OnMsgFFAnti(void *self, void *res) {
 static bool (*orig_ServiceConnectionHandler_Send)(void *self, int cmdType, void *message, uint8_t regionID, void *backendLogData) = nullptr;
 
 bool hook_ServiceConnectionHandler_Send(void *self, int cmdType, void *message, uint8_t regionID, void *backendLogData) {
-    if (cmdType == 29)
+    Sniffer_Push("CONN  cmd=%d", cmdType);
+    if (cmdType == 29) {
+        Sniffer_Push("  BLOCK FFANTI conn");
         return true;  // EProtocol.Proto.FFANTI — silently drop
+    }
     return orig_ServiceConnectionHandler_Send
         ? orig_ServiceConnectionHandler_Send(self, cmdType, message, regionID, backendLogData)
         : false;
@@ -8659,6 +8670,7 @@ bool hook_ServiceConnectionHandler_Send(void *self, int cmdType, void *message, 
 static void (*orig_DAPAGLLINEL_FILJLLNLBLD)(void *report) = nullptr;
 
 void hook_DAPAGLLINEL_FILJLLNLBLD(void *report) {
+    Sniffer_Push("BLOCK GGP report submit");
     // intentionally dropped — GGP report never submitted
 }
 
@@ -8668,6 +8680,7 @@ void hook_DAPAGLLINEL_FILJLLNLBLD(void *report) {
 static void (*orig_CLFIIKMGKHI_HFNKPKPCCHL)(int type, void *a, void *b) = nullptr;
 
 void hook_CLFIIKMGKHI_HFNKPKPCCHL(int type, void *a, void *b) {
+    Sniffer_Push("BLOCK ACE report type=%d", type);
     // intentionally dropped
 }
 
@@ -8677,8 +8690,11 @@ void hook_CLFIIKMGKHI_HFNKPKPCCHL(int type, void *a, void *b) {
 static bool (*orig_ServiceConnectionManager_SendMessageToChatChannel)(void *self, int cmdType, unsigned int subCmdType, void *message, unsigned char regionID) = nullptr;
 
 bool hook_ServiceConnectionManager_SendMessageToChatChannel(void *self, int cmdType, unsigned int subCmdType, void *message, unsigned char regionID) {
-    if (cmdType == 29)
+    Sniffer_Push("CHAT  cmd=%d sub=%u", cmdType, subCmdType);
+    if (cmdType == 29) {
+        Sniffer_Push("  BLOCK FFANTI chat sub=%u", subCmdType);
         return true;  // EProtocol.Proto.FFANTI — pretend success
+    }
     return orig_ServiceConnectionManager_SendMessageToChatChannel
         ? orig_ServiceConnectionManager_SendMessageToChatChannel(self, cmdType, subCmdType, message, regionID)
         : false;

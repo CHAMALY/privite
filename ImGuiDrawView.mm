@@ -2026,8 +2026,7 @@ ShowSilentAim = [d boolForKey:@"show_silent"];
     self.mtkView.backgroundColor = [UIColor colorWithRed:0 green:0 blue:0 alpha:0];
     self.mtkView.clipsToBounds = YES;
 
-
-
+Sniffer_Init();
 
 Hook(0x612F3AC , BLAGCMCGEJG1, old_BLAGCMCGEJG1); // DONE
 
@@ -6057,6 +6056,8 @@ static dispatch_once_t onceToken;
 
         ImGui_ImplMetal_NewFrame(renderPassDescriptor);
         ImGui::NewFrame();
+
+        Sniffer_Draw();
 
        if (MenDeal)
         {
